@@ -1,0 +1,10 @@
+# encoding: utf-8
+# 2025 R2
+SetScriptVersion(Version="25.2.170")
+system1 = GetSystem(Name="SYS 1")
+ExportSystems(
+    Systems=[system1],
+    FilePath=r"C:\Users\dixit\OneDrive\Desktop\Acadamics_Institutional\Finite Element Analysis\Practicals_New\Practical_2\Practical_2A(2)\Practical2A(2).wbpj",
+    IncludeUserFiles=False,
+    IncludeResultFiles=False,
+    IncludeExternalFiles=False)

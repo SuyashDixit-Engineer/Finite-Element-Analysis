@@ -1,0 +1,6 @@
+*.backup/
+*abouttodelete*
+*.wbpj.bak
+*.lock
+.DS_Store
+Thumbs.db

@@ -1,0 +1,43 @@
+# encoding: utf-8
+# 2025 R2
+SetScriptVersion(Version="25.2.170")
+template1 = GetTemplate(
+    TemplateName="Static Structural",
+    Solver="ANSYS")
+system1 = template1.CreateSystem()
+engineeringData1 = system1.GetContainer(ComponentName="Engineering Data")
+material1 = engineeringData1.GetMaterial(Name="Structural Steel")
+matlProp1 = material1.GetProperty(Name="Coefficient of Thermal Expansion")
+matlProp1.Delete(
+    Definition="Secant",
+    Behavior="Isotropic")
+matlProp2 = material1.GetProperty(Name="Strain-Life Parameters")
+matlProp2.Delete()
+matlProp3 = material1.GetProperty(Name="S-N Curve")
+matlProp3.Delete()
+matlProp4 = material1.GetProperty(Name="Tensile Yield Strength")
+matlProp4.Delete()
+matlProp5 = material1.GetProperty(Name="Compressive Yield Strength")
+matlProp5.Delete()
+matlProp6 = material1.GetProperty(Name="Tensile Ultimate Strength")
+matlProp6.Delete()
+matlProp7 = material1.GetProperty(Name="Compressive Ultimate Strength")
+matlProp7.Delete()
+matlProp8 = material1.GetProperty(Name="Density")
+matlProp8.Delete()
+matlProp9 = material1.GetProperty(Name="Elasticity")
+matlProp9.SetVariableProperty(
+    VariableName="Young's Modulus",
+    Property="Unit",
+    Value="GPa")
+matlProp9.SetData(
+    Variables=["Young's Modulus"],
+    Values=[["200 [GPa]"]])
+geometry1 = system1.GetContainer(ComponentName="Geometry")
+geometry1.Edit()
+geometry1.Exit()
+modelComponent1 = system1.GetComponent(Name="Model")
+modelComponent1.Refresh()
+model1 = system1.GetContainer(ComponentName="Model")
+model1.Edit()
+Save(Overwrite=True)
